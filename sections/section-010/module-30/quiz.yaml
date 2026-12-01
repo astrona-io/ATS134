@@ -1,0 +1,179 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats134-010-03
+course_id: ATS134
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Resolve Merge Conflicts
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats134-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain when a merge conflicts.
+  source_readings:
+  - sections/section-010/module-30/course-010-when-a-merge-conflicts.md
+  prompt: When does a merge conflict?
+  options:
+  - id: a
+    text: Whenever both branches changed the same file.
+    explanation: Changes to different parts of one file merge cleanly.
+  - id: b
+    text: When both branches changed the same or neighbouring lines since the commit they started from.
+    explanation: Correct. Git cannot know which version you want.
+  - id: c
+    text: Whenever the two branches have different commit messages.
+    explanation: Messages play no part in merging.
+  - id: d
+    text: When one branch deleted a branch name.
+    explanation: Branch names are not part of the content.
+  correct_option: b
+  explanation: Git combines changes line by line. It stops only where both sides changed the same block
+    of lines.
+- id: ats134-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise a conflicted file in git status.
+  source_readings:
+  - sections/section-010/module-30/course-010-when-a-merge-conflicts.md
+  prompt: During a merge, `git status --short` prints `UU settings.md`. What does it mean?
+  options:
+  - id: a
+    text: The file is new and untracked.
+    explanation: Untracked files show as `??`.
+  - id: b
+    text: The file is staged and ready to commit.
+    explanation: A resolved, staged file shows as `M `.
+  - id: c
+    text: The file has an unresolved conflict.
+    explanation: Correct. `UU` means unmerged; the long form says `both modified`.
+  - id: d
+    text: The file was deleted on both branches.
+    explanation: That shows as `DD`.
+  correct_option: c
+  explanation: '`git status` lists conflicted files under `Unmerged paths`; in the short form they carry
+    `UU`.'
+- id: ats134-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read conflict markers.
+  source_readings:
+  - sections/section-010/module-30/course-010-when-a-merge-conflicts.md
+  prompt: On `main`, you ran `git merge night-mode` and got a conflict. In the file, which lines are between
+    `<<<<<<< HEAD` and `=======`?
+  options:
+  - id: a
+    text: The version from `main`, the branch you are on.
+    explanation: Correct. `HEAD` is your side.
+  - id: b
+    text: The version from `night-mode`.
+    explanation: That side follows `=======`, up to `>>>>>>> night-mode`.
+  - id: c
+    text: The version from the commit both branches started from.
+    explanation: The default markers do not show that version.
+  - id: d
+    text: The lines that merged without a conflict.
+    explanation: Cleanly merged lines sit outside the markers.
+  correct_option: a
+  explanation: '`<<<<<<< HEAD` starts your side, `=======` separates, and `>>>>>>> <branch>` ends the
+    other side.'
+- id: ats134-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Stop a merge.
+  source_readings:
+  - sections/section-010/module-30/course-020-resolve-or-abort.md
+  prompt: A merge stopped with a conflict, and you want to go back to the state before `git merge`. Which
+    command?
+  options:
+  - id: a
+    text: '`git commit`'
+    explanation: This would finish the merge, and Git refuses while conflicts remain.
+  - id: b
+    text: '`git stash pop`'
+    explanation: This applies a stash; it does not end the merge.
+  - id: c
+    text: '`git merge --abort`'
+    explanation: Correct. It ends the merge and restores the branch and the files.
+  - id: d
+    text: '`git branch -d night-mode`'
+    explanation: Deleting the branch does not end the merge.
+  correct_option: c
+  explanation: '`git merge --abort` works at any point before the merge commit.'
+- id: ats134-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Resolve a conflict by hand.
+  source_readings:
+  - sections/section-010/module-30/course-020-resolve-or-abort.md
+  prompt: You edited the conflicted `settings.md` to the content you want. What finishes the merge?
+  options:
+  - id: a
+    text: '`git merge --continue-without-add`'
+    explanation: There is no such option.
+  - id: b
+    text: '`git commit` alone, without `git add`.'
+    explanation: Git refuses to commit while the file is still unmerged.
+  - id: c
+    text: '`git merge night-mode` again.'
+    explanation: Git refuses to start a merge while one is in progress.
+  - id: d
+    text: Delete the marker lines, run `git add settings.md`, then `git commit`.
+    explanation: Correct. `git add` marks the file as resolved, and the commit makes the merge commit.
+  correct_option: d
+  explanation: Edit, delete the markers, `git add` each resolved file, then `git commit`.
+- id: ats134-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what git add checks during a merge.
+  source_readings:
+  - sections/section-010/module-30/course-020-resolve-or-abort.md
+  prompt: You run `git add settings.md` while the file still holds `<<<<<<<` and `>>>>>>>` lines. What
+    happens?
+  options:
+  - id: a
+    text: Git refuses, because the file still has markers.
+    explanation: Git does not look for markers.
+  - id: b
+    text: Git accepts the file as resolved, markers and all.
+    explanation: Correct. Check the file yourself before you add it.
+  - id: c
+    text: Git removes the markers for you.
+    explanation: Git never edits the content for you.
+  - id: d
+    text: Git aborts the merge.
+    explanation: Only `git merge --abort` does that.
+  correct_option: b
+  explanation: '`git add` marks a file as resolved whatever it holds. A check such as `grep -n ''<<<<<<<''`
+    before adding avoids committing markers.'
+- id: ats134-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Resolve a conflict with git mergetool.
+  source_readings:
+  - sections/section-010/module-30/course-030-use-a-merge-tool.md
+  prompt: After `git mergetool` with `vimdiff` closes, `git status --short` shows `?? settings.md.orig`.
+    What is that file?
+  options:
+  - id: a
+    text: The resolved file that still needs `git add`.
+    explanation: The resolved file is `settings.md`, and mergetool has already staged it.
+  - id: b
+    text: A file from the branch you merged.
+    explanation: It is not part of either branch.
+  - id: c
+    text: A sign that the merge failed.
+    explanation: The merge went on normally.
+  - id: d
+    text: A backup of the file with its conflict markers, made by `git mergetool`.
+    explanation: Correct. Delete it, or set `mergetool.keepBackup` to `false`.
+  correct_option: d
+  explanation: '`git mergetool` keeps `.orig` backups by default. They are untracked and should not be
+    committed.'

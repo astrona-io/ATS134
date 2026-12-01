@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">A branch is a label on a commit</title>
+  <desc id="desc">Four commits in a row: 44db37c, 2b826b6, 29d95c7 and 9f9ffa3, each with an arrow back to its parent. The label main sits on 29d95c7. The label add-cameras sits on the newer commit 9f9ffa3. HEAD points to add-cameras, so a new commit moves add-cameras forward and leaves main where it is.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .commit { fill: #ffffff; stroke: #1f2933; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <circle class="commit" cx="90" cy="170" r="22"/>
+  <circle class="commit" cx="250" cy="170" r="22"/>
+  <circle class="commit" cx="410" cy="170" r="22"/>
+  <circle class="commit" cx="570" cy="170" r="22"/>
+  <text class="code" x="56" y="215">44db37c</text>
+  <text class="code" x="216" y="215">2b826b6</text>
+  <text class="code" x="376" y="215">29d95c7</text>
+  <text class="code" x="536" y="215">9f9ffa3</text>
+  <path class="line" d="M228 170 L114 170" marker-end="url(#arrow)"/>
+  <path class="line" d="M388 170 L274 170" marker-end="url(#arrow)"/>
+  <path class="line" d="M548 170 L434 170" marker-end="url(#arrow)"/>
+  <rect class="ok" x="370" y="90" width="80" height="30" rx="6"/>
+  <text class="code" x="392" y="110">main</text>
+  <path class="line" d="M410 120 L410 144" marker-end="url(#arrow)"/>
+  <rect class="ask" x="515" y="90" width="110" height="30" rx="6"/>
+  <text class="code" x="528" y="110">add-cameras</text>
+  <path class="line" d="M570 120 L570 144" marker-end="url(#arrow)"/>
+  <rect class="box" x="535" y="25" width="70" height="30" rx="6"/>
+  <text class="code strong" x="553" y="45">HEAD</text>
+  <path class="line" d="M570 55 L570 88" marker-end="url(#arrow)"/>
+  <text class="label" x="30" y="260">Each commit points back to its parent. A branch is only a name for one commit.</text>
+  <text class="label" x="30" y="282">HEAD names the branch you are on: your next commit moves that branch forward.</text>
+</svg>

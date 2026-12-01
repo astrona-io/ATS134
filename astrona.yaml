@@ -1,0 +1,233 @@
+# Course manifest for ATS134 - Git Fundamentals: Branches And Merging (ATP025).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the official Git documentation.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS134
+  title: 'Git Fundamentals: Branches And Merging'
+  maturity: alpha
+  description: 'Intermediate reading, labs and knowledge checks for Branches And Merging,
+    the fifth domain of Git Fundamentals: creating and switching branches, fast-forward and
+    merge-commit merges, resolving merge conflicts, stashing unfinished work and tagging releases.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Branches And Merging
+  description: Creating and switching branches, fast-forward and merge-commit merges, resolving
+    merge conflicts, stashing unfinished work and tagging releases.
+  status: alpha
+  content:
+  - type: reading
+    title: Branches And Merging
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Create And Switch Branches
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: What A Branch Is
+    path: sections/section-010/module-10/course-010-what-a-branch-is.md
+  - type: reading
+    title: Switch Between Branches
+    path: sections/section-010/module-10/course-020-switch-between-branches.md
+  - type: reading
+    title: Delete A Branch
+    path: sections/section-010/module-10/course-030-delete-a-branch.md
+  - type: reading
+    title: Work On A Feature Branch — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Work On A Feature Branch
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: git-branch
+    task_kind: build
+    learning_goals:
+    - Create a feature branch with git switch -c, commit on it, switch back to main and delete
+      a merged branch with git branch -d.
+    tags:
+    - git
+    - git-branch
+    - git-switch
+    resources:
+    - name: git branch
+      url: https://git-scm.com/docs/git-branch
+    - name: git switch
+      url: https://git-scm.com/docs/git-switch
+  - type: reading
+    title: Work On A Feature Branch — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Create And Switch Branches'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Merge Branches
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Fast-Forward Merges
+    path: sections/section-010/module-20/course-010-fast-forward-merges.md
+  - type: reading
+    title: Merge Commits
+    path: sections/section-010/module-20/course-020-merge-commits.md
+  - type: reading
+    title: Choose And Undo A Merge
+    path: sections/section-010/module-20/course-030-choose-and-undo-a-merge.md
+  - type: reading
+    title: Merge Two Finished Branches — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Merge Two Finished Branches
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: git-merge
+    task_kind: build
+    learning_goals:
+    - Merge one branch as a fast-forward and another with a merge commit, then delete both
+      merged branches.
+    tags:
+    - git
+    - git-merge
+    - fast-forward
+    - merge-commit
+    resources:
+    - name: git merge
+      url: https://git-scm.com/docs/git-merge
+    - name: git branch
+      url: https://git-scm.com/docs/git-branch
+  - type: reading
+    title: Merge Two Finished Branches — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Merge Branches'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Resolve Merge Conflicts
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: When A Merge Conflicts
+    path: sections/section-010/module-30/course-010-when-a-merge-conflicts.md
+  - type: reading
+    title: Resolve Or Abort
+    path: sections/section-010/module-30/course-020-resolve-or-abort.md
+  - type: reading
+    title: Use A Merge Tool
+    path: sections/section-010/module-30/course-030-use-a-merge-tool.md
+  - type: reading
+    title: Resolve A Settings Conflict — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Resolve A Settings Conflict
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: merge-conflicts
+    task_kind: troubleshooting
+    learning_goals:
+    - Resolve a prepared merge conflict to a given result by hand or with git mergetool and
+      finish the merge commit.
+    tags:
+    - git
+    - git-merge
+    - merge-conflicts
+    - git-mergetool
+    resources:
+    - name: git merge
+      url: https://git-scm.com/docs/git-merge
+    - name: git mergetool
+      url: https://git-scm.com/docs/git-mergetool
+  - type: reading
+    title: Resolve A Settings Conflict — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Resolve Merge Conflicts'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Stash Work And Tag Releases
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Stash Unfinished Work
+    path: sections/section-010/module-40/course-010-stash-unfinished-work.md
+  - type: reading
+    title: Stash Details
+    path: sections/section-010/module-40/course-020-stash-details.md
+  - type: reading
+    title: Tag A Release
+    path: sections/section-010/module-40/course-030-tag-a-release.md
+  - type: reading
+    title: Ship A Hotfix Mid-Feature — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Ship A Hotfix Mid-Feature
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: git-stash
+    task_kind: build
+    learning_goals:
+    - Stash unfinished work, commit a hotfix on main, tag it with an annotated tag and restore
+      the stashed work.
+    tags:
+    - git
+    - git-stash
+    - git-tag
+    - hotfix
+    resources:
+    - name: git stash
+      url: https://git-scm.com/docs/git-stash
+    - name: git tag
+      url: https://git-scm.com/docs/git-tag
+  - type: reading
+    title: Ship A Hotfix Mid-Feature — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Stash Work And Tag Releases'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 20
+    pass_score: 70
