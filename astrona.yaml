@@ -155,7 +155,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: merge-conflicts
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Resolve a prepared merge conflict to a given result by hand or with git mergetool and
       finish the merge commit.
