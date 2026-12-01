@@ -1,0 +1,182 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats134-010-01
+course_id: ATS134
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Create And Switch Branches
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats134-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a branch is.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-branch-is.md
+  prompt: What does Git store when you run `git branch add-cameras`?
+  options:
+  - id: a
+    text: A copy of every file of the project in a new folder.
+    explanation: Git copies no files when it makes a branch.
+  - id: b
+    text: A new commit that marks the start of the branch.
+    explanation: Making a branch makes no commit.
+  - id: c
+    text: A new name that points to the commit you are on.
+    explanation: Correct. A branch is only a name for one commit, so making one takes no time.
+  - id: d
+    text: A list of the files that will change on the branch.
+    explanation: Git does not plan changes ahead; commits record them.
+  correct_option: c
+  explanation: A branch is a name for one commit. Each commit knows its parent, so the name gives access
+    to the whole line of history.
+- id: ats134-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what HEAD is.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-branch-is.md
+  prompt: '`git log --oneline --decorate` prints `29d95c7 (HEAD -> main, add-cameras) Set the launch site`.
+    What does it tell you?'
+  options:
+  - id: a
+    text: You are on `add-cameras`, and `main` points to an older commit.
+    explanation: The arrow points from `HEAD` to `main`, so you are on `main`.
+  - id: b
+    text: Both branches point to different commits with the same message.
+    explanation: Both names sit on the same line, so they point to the same commit.
+  - id: c
+    text: '`add-cameras` has been merged and deleted.'
+    explanation: A deleted branch does not appear in the output.
+  - id: d
+    text: You are on `main`, and `main` and `add-cameras` point to the same commit.
+    explanation: Correct. `HEAD -> main` names the current branch, and both names sit on `29d95c7`.
+  correct_option: d
+  explanation: '`HEAD` says where you are. It points to the current branch, which points to a commit.'
+- id: ats134-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create a branch and switch to it in one step.
+  source_readings:
+  - sections/section-010/module-10/course-020-switch-between-branches.md
+  prompt: Which command creates the branch `fix-crew` and moves you onto it?
+  options:
+  - id: a
+    text: '`git branch fix-crew`'
+    explanation: This only creates the branch; you stay on the old one.
+  - id: b
+    text: '`git switch -c fix-crew`'
+    explanation: Correct. `-c` creates the branch and switches to it.
+  - id: c
+    text: '`git switch fix-crew`'
+    explanation: 'Without `-c`, the branch must already exist; otherwise Git prints `fatal: invalid reference`.'
+  - id: d
+    text: '`git commit -b fix-crew`'
+    explanation: '`git commit` has no option to make a branch.'
+  correct_option: b
+  explanation: '`git switch -c <name>` creates and switches in one step. The older form is `git checkout
+    -b <name>`.'
+- id: ats134-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what happens to the working tree on a switch.
+  source_readings:
+  - sections/section-010/module-10/course-020-switch-between-branches.md
+  prompt: '`cameras.md` was committed only on `add-cameras`. You run `git switch main` and `ls`. What
+    do you see?'
+  options:
+  - id: a
+    text: '`cameras.md` with an empty content.'
+    explanation: Git does not empty files; it writes the files of the branch.
+  - id: b
+    text: '`cameras.md` unchanged, because files never change on a switch.'
+    explanation: A switch writes the files of the target branch into the working tree.
+  - id: c
+    text: An error, because `cameras.md` would be lost.
+    explanation: The file is committed on `add-cameras`, so nothing is lost and Git switches.
+  - id: d
+    text: No `cameras.md`, because `main` does not have that commit.
+    explanation: Correct. The file is back as soon as you switch to `add-cameras` again.
+  correct_option: d
+  explanation: When you switch, Git writes the files of the target branch into the working tree. Committed
+    work on other branches is safe.
+- id: ats134-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain when Git refuses to switch branches.
+  source_readings:
+  - sections/section-010/module-10/course-020-switch-between-branches.md
+  prompt: '`git switch fix-crew` prints `error: Your local changes to the following files would be overwritten
+    by checkout`. Why?'
+  options:
+  - id: a
+    text: You changed a file that differs between the two branches, and the switch would overwrite your
+      change.
+    explanation: Correct. Git stops and changes nothing; commit, stash or throw away the change first.
+  - id: b
+    text: The branch `fix-crew` does not exist.
+    explanation: 'A missing branch gives `fatal: invalid reference`.'
+  - id: c
+    text: You have untracked files in the folder.
+    explanation: Untracked files that do not clash with the target branch do not block a switch.
+  - id: d
+    text: You are already on `fix-crew`.
+    explanation: Switching to the current branch does not give this error.
+  correct_option: a
+  explanation: Uncommitted changes travel with you, unless the switch would overwrite them. Then Git refuses
+    so that no work is lost.
+- id: ats134-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Delete a merged branch safely.
+  source_readings:
+  - sections/section-010/module-10/course-030-delete-a-branch.md
+  prompt: '`git branch -d fix-crew` prints `error: the branch ''fix-crew'' is not fully merged.` What
+    does this mean?'
+  options:
+  - id: a
+    text: The branch is the one you are on.
+    explanation: Deleting the current branch gives a different error.
+  - id: b
+    text: The branch has uncommitted changes.
+    explanation: Branches do not hold uncommitted changes.
+  - id: c
+    text: The branch name is spelled wrong.
+    explanation: A wrong name gives an error that the branch is not found.
+  - id: d
+    text: The branch has commits that the current branch does not have, so deleting it would leave them
+      without a name.
+    explanation: Correct. `-d` protects unmerged work; `-D` would delete it anyway.
+  correct_option: d
+  explanation: '`git branch -d` deletes only merged branches. `git branch -D` forces the delete.'
+- id: ats134-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Get a deleted branch back.
+  source_readings:
+  - sections/section-010/module-10/course-030-delete-a-branch.md
+  prompt: You ran `git branch -D fix-crew` and Git printed `Deleted branch fix-crew (was 338cc78).` How
+    do you get the branch back?
+  options:
+  - id: a
+    text: '`git switch fix-crew`'
+    explanation: The branch no longer exists, so there is nothing to switch to.
+  - id: b
+    text: '`git branch -d 338cc78`'
+    explanation: '`-d` deletes branches; it does not make one.'
+  - id: c
+    text: '`git branch fix-crew 338cc78`'
+    explanation: Correct. This makes the branch again at the commit it pointed to.
+  - id: d
+    text: '`git restore fix-crew`'
+    explanation: '`git restore` restores files, not branches.'
+  correct_option: c
+  explanation: Deleting a branch removes only the name. A new branch at the commit named in the delete
+    message brings it back.

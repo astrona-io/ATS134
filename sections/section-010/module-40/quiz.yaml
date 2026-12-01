@@ -1,0 +1,199 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats134-010-04
+course_id: ATS134
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Stash Work And Tag Releases
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats134-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Put unfinished changes aside.
+  source_readings:
+  - sections/section-010/module-40/course-010-stash-unfinished-work.md
+  prompt: You have uncommitted changes and must switch to `main` for an urgent fix. Which command puts
+    the changes aside and cleans the working tree?
+  options:
+  - id: a
+    text: '`git commit -m "wip"`'
+    explanation: This commits half-done work into the history.
+  - id: b
+    text: '`git restore .`'
+    explanation: This throws the changes away.
+  - id: c
+    text: '`git stash push -m "radar work"`'
+    explanation: Correct. The changes are saved and the working tree is clean.
+  - id: d
+    text: '`git switch -c stash`'
+    explanation: This makes a branch called `stash` and takes the changes along.
+  correct_option: c
+  explanation: '`git stash push` saves uncommitted changes to tracked files and resets them, so you can
+    switch.'
+- id: ats134-010-04-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Restore a stash.
+  source_readings:
+  - sections/section-010/module-40/course-010-stash-unfinished-work.md
+  prompt: What does `git stash pop` do?
+  options:
+  - id: a
+    text: It lists every stash.
+    explanation: That is `git stash list`.
+  - id: b
+    text: It applies the newest stash to the branch you are on and removes it from the list.
+    explanation: Correct. The output ends with `Dropped refs/stash@{0}`.
+  - id: c
+    text: It applies the newest stash and keeps it in the list.
+    explanation: That is `git stash apply`.
+  - id: d
+    text: It removes the newest stash without applying it.
+    explanation: That is `git stash drop`.
+  correct_option: b
+  explanation: '`pop` is `apply` followed by `drop`.'
+- id: ats134-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the stash list.
+  source_readings:
+  - sections/section-010/module-40/course-010-stash-unfinished-work.md
+  prompt: '`git stash list` prints `stash@{0}: On add-radar: radar work in progress`. What is `stash@{0}`?'
+  options:
+  - id: a
+    text: The branch the stash belongs to.
+    explanation: The branch is named after `On`; a stash can be applied on any branch.
+  - id: b
+    text: The commit the branch points to.
+    explanation: It names a stash, not a branch commit.
+  - id: c
+    text: The name of the newest stash.
+    explanation: Correct. Older stashes are `stash@{1}`, `stash@{2}` and so on.
+  - id: d
+    text: The number of files in the stash.
+    explanation: '`git stash show` lists the files.'
+  correct_option: c
+  explanation: Stashes are numbered from the newest, `stash@{0}`.
+- id: ats134-010-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Stash untracked files.
+  source_readings:
+  - sections/section-010/module-40/course-020-stash-details.md
+  prompt: You run `git stash push`, but `git status --short` still shows `?? ideas.md`. Why?
+  options:
+  - id: a
+    text: The stash failed.
+    explanation: The tracked changes were stashed.
+  - id: b
+    text: '`ideas.md` is too large to stash.'
+    explanation: File size plays no part.
+  - id: c
+    text: '`ideas.md` was already committed.'
+    explanation: A committed file does not show as `??`.
+  - id: d
+    text: '`git stash push` saves only tracked files; `-u` includes untracked ones.'
+    explanation: Correct. `git stash push -u` takes `ideas.md` along.
+  correct_option: d
+  explanation: New files that Git has never tracked stay in the folder unless you add `-u`.
+- id: ats134-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Get a dropped stash back.
+  source_readings:
+  - sections/section-010/module-40/course-020-stash-details.md
+  prompt: You ran `git stash drop` by mistake. It printed `Dropped refs/stash@{0} (50c0653a954b...)`.
+    How do you get the changes back?
+  options:
+  - id: a
+    text: '`git stash pop`'
+    explanation: The list is empty, so Git prints `No stash entries found.`
+  - id: b
+    text: '`git stash apply 50c0653`'
+    explanation: Correct. The stash commit still exists, and `apply` takes its ID.
+  - id: c
+    text: '`git switch 50c0653`'
+    explanation: '`git switch` expects a branch.'
+  - id: d
+    text: They are lost for good.
+    explanation: Git keeps the stash commit for a while.
+  correct_option: b
+  explanation: A stash is stored as a commit. Dropping removes only its entry; its ID from the `Dropped`
+    line brings it back.
+- id: ats134-010-04-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell lightweight and annotated tags apart.
+  source_readings:
+  - sections/section-010/module-40/course-030-tag-a-release.md
+  prompt: Which command makes an annotated tag?
+  options:
+  - id: a
+    text: '`git tag v1.1`'
+    explanation: Without `-a` or `-m`, this makes a lightweight tag.
+  - id: b
+    text: '`git branch v1.1`'
+    explanation: This makes a branch, which moves with every commit.
+  - id: c
+    text: '`git stash push -m v1.1`'
+    explanation: This makes a stash, not a tag.
+  - id: d
+    text: '`git tag -a v1.1 -m "Release 1.1"`'
+    explanation: Correct. It stores the tagger, a date and the message.
+  correct_option: d
+  explanation: An annotated tag is an object of its own with tagger, date and message. Use it for releases.
+- id: ats134-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise an annotated tag.
+  source_readings:
+  - sections/section-010/module-40/course-030-tag-a-release.md
+  prompt: '`git show v1.0` starts with `commit aa3adaa...` and has no `Tagger:` line. What kind of tag
+    is `v1.0`?'
+  options:
+  - id: a
+    text: A lightweight tag.
+    explanation: Correct. It is only a name for the commit, so `git show` shows the commit directly.
+  - id: b
+    text: An annotated tag without a message.
+    explanation: An annotated tag always shows `tag` and `Tagger:` first.
+  - id: c
+    text: A branch.
+    explanation: '`git tag` lists tags only, and a branch would move.'
+  - id: d
+    text: A deleted tag.
+    explanation: A deleted tag cannot be shown.
+  correct_option: a
+  explanation: An annotated tag shows `tag <name>`, `Tagger:`, a date and a message before the commit.
+    A lightweight tag shows only the commit.
+- id: ats134-010-04-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tag an older commit.
+  source_readings:
+  - sections/section-010/module-40/course-030-tag-a-release.md
+  prompt: You are on `main` and want to tag the older commit `d6ee19c` as `v0.9` with an annotated tag.
+    Which command?
+  options:
+  - id: a
+    text: '`git tag -a v0.9 -m "First draft"`'
+    explanation: Without a commit at the end, the tag goes on the commit you are on.
+  - id: b
+    text: '`git switch d6ee19c` then `git tag v0.9`'
+    explanation: '`git switch` expects a branch, and the tag would be lightweight.'
+  - id: c
+    text: '`git tag -a v0.9 -m "First draft" d6ee19c`'
+    explanation: Correct. The commit at the end says where the tag goes.
+  - id: d
+    text: '`git tag -d v0.9 d6ee19c`'
+    explanation: '`-d` deletes tags.'
+  correct_option: c
+  explanation: '`git tag` puts the tag on the commit you are on, unless you name another one at the end.'

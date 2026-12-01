@@ -1,0 +1,179 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats134-010-02
+course_id: ATS134
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Merge Branches
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats134-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Merge a branch into the current branch.
+  source_readings:
+  - sections/section-010/module-20/course-010-fast-forward-merges.md
+  prompt: You want the work of `add-docking` in `main`. Which commands do it?
+  options:
+  - id: a
+    text: '`git switch add-docking` then `git merge main`'
+    explanation: This merges `main` into `add-docking`; `main` does not change.
+  - id: b
+    text: '`git switch main` then `git merge add-docking`'
+    explanation: Correct. `git merge` changes the branch you are on and reads the branch you name.
+  - id: c
+    text: '`git merge main add-docking` from any branch'
+    explanation: This merges both names into the branch you are on, whatever that is.
+  - id: d
+    text: '`git branch -m add-docking main`'
+    explanation: '`-m` renames a branch; it does not merge.'
+  correct_option: b
+  explanation: Switch to the branch that should receive the work, then merge the other branch into it.
+- id: ats134-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain a fast-forward merge.
+  source_readings:
+  - sections/section-010/module-20/course-010-fast-forward-merges.md
+  prompt: '`git merge add-docking` prints `Updating 85e7256..d7d4ddf` and `Fast-forward`. What happened?'
+  options:
+  - id: a
+    text: Git made a merge commit with two parents.
+    explanation: A fast-forward makes no commit.
+  - id: b
+    text: Git copied the commits of `add-docking` with new IDs.
+    explanation: The commits keep their IDs; only the branch name moves.
+  - id: c
+    text: '`main` moved forward to `d7d4ddf`, because `main` had no commits of its own since `add-docking`
+      started.'
+    explanation: Correct. Moving the name was enough.
+  - id: d
+    text: Git deleted `add-docking` after the merge.
+    explanation: The branch stays until you delete it.
+  correct_option: c
+  explanation: A fast-forward only moves the branch name. It is possible when the current branch is behind
+    the merged branch with nothing new of its own.
+- id: ats134-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise when Git makes a merge commit.
+  source_readings:
+  - sections/section-010/module-20/course-020-merge-commits.md
+  prompt: When does `git merge` make a merge commit?
+  options:
+  - id: a
+    text: Always, whenever two branches are merged.
+    explanation: When only one side moved, Git fast-forwards.
+  - id: b
+    text: Only when the merge has a conflict.
+    explanation: A merge without conflicts also makes a merge commit when the lines went apart.
+  - id: c
+    text: Only when you give `-m`.
+    explanation: '`-m` only sets the message.'
+  - id: d
+    text: When both branches have commits the other lacks.
+    explanation: Correct. The lines went apart, so moving the name would drop commits.
+  correct_option: d
+  explanation: Git makes a merge commit when the histories have diverged. Otherwise a plain `git merge`
+    fast-forwards.
+- id: ats134-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the parents of a merge commit.
+  source_readings:
+  - sections/section-010/module-20/course-020-merge-commits.md
+  prompt: 'On `main`, you ran `git merge add-power`. `git show HEAD` prints `Merge: d7d4ddf 8ccc93b`.
+    Which commit is `8ccc93b`?'
+  options:
+  - id: a
+    text: Where `main` was before the merge.
+    explanation: That is the first parent, `d7d4ddf`.
+  - id: b
+    text: The commit both branches started from.
+    explanation: The common starting commit is not listed in the `Merge:` line.
+  - id: c
+    text: The merge commit itself.
+    explanation: The merge commit's own ID is on the `commit` line.
+  - id: d
+    text: The tip of `add-power`, the branch you merged.
+    explanation: Correct. The second parent is the merged branch.
+  correct_option: d
+  explanation: 'A merge commit has two parents: first the branch you were on, then the branch you merged.'
+- id: ats134-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read merges in the graph.
+  source_readings:
+  - sections/section-010/module-20/course-020-merge-commits.md
+  prompt: Which `git log --oneline --graph` output shows a merge commit?
+  options:
+  - id: a
+    text: A straight line of `*` with the branch name on the newest commit.
+    explanation: That is what a fast-forward leaves.
+  - id: b
+    text: A line that splits with `|/` lower down and joins again at a commit marked `*   ` with `|\`
+      below it.
+    explanation: Correct. Two lines joining in one commit is a merge commit.
+  - id: c
+    text: Every commit marked with `(HEAD -> main)`.
+    explanation: Only one commit carries the `HEAD` decoration.
+  - id: d
+    text: A line with the word `Fast-forward` in it.
+    explanation: The log does not print that word; `git merge` does.
+  correct_option: b
+  explanation: A merge commit shows as two lines of history joining. A fast-forward leaves a straight
+    line.
+- id: ats134-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Force a merge commit.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-and-undo-a-merge.md
+  prompt: Your team wants every finished branch to appear as a merge commit, even when Git could fast-forward.
+    Which option does that?
+  options:
+  - id: a
+    text: '`--ff-only`'
+    explanation: This forbids merge commits; it stops when a fast-forward is not possible.
+  - id: b
+    text: '`--abort`'
+    explanation: This stops a merge in progress.
+  - id: c
+    text: '`--squash`'
+    explanation: This module does not use it, and it makes no merge commit.
+  - id: d
+    text: '`--no-ff`'
+    explanation: Correct. It always makes a merge commit.
+  correct_option: d
+  explanation: '`git merge --no-ff` keeps the branch visible in the history. `--ff-only` does the opposite.'
+- id: ats134-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Undo a merge right after making it.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-and-undo-a-merge.md
+  prompt: You just made a merge commit on `main` by mistake, the working tree is clean, and nothing is
+    shared yet. Which command puts `main` back where it was?
+  options:
+  - id: a
+    text: '`git reset --hard ORIG_HEAD`'
+    explanation: Correct. Git saved the old position in `ORIG_HEAD` before the merge.
+  - id: b
+    text: '`git merge --abort`'
+    explanation: The merge is already finished; `--abort` only stops a merge in progress.
+  - id: c
+    text: '`git branch -d main`'
+    explanation: You cannot delete the branch you are on, and deleting it is not the goal.
+  - id: d
+    text: '`git switch -`'
+    explanation: This changes branches; it does not move `main`.
+  correct_option: a
+  explanation: '`ORIG_HEAD` holds the branch position before the merge. Reset to it right away, before
+    other commands overwrite it.'

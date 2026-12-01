@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Fast-forward merge and merge commit</title>
+  <desc id="desc">Top: a fast-forward. main is on commit A, and add-docking has two newer commits B and C on top of A. Merging only moves the main label forward to C; no new commit appears. Bottom: a merge commit. main has moved on to C while add-power has commit D, both starting at A. Merging creates a new commit M with two parents, C and D, and main moves to M.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .commit { fill: #ffffff; stroke: #1f2933; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="strong" x="30" y="35">Fast-forward: main has not moved since the branch started</text>
+  <circle class="commit" cx="90" cy="100" r="18"/><text class="code" x="85" y="105">A</text>
+  <circle class="commit" cx="230" cy="100" r="18"/><text class="code" x="225" y="105">B</text>
+  <circle class="commit" cx="370" cy="100" r="18"/><text class="code" x="365" y="105">C</text>
+  <path class="line" d="M212 100 L110 100" marker-end="url(#arrow)"/>
+  <path class="line" d="M352 100 L250 100" marker-end="url(#arrow)"/>
+  <rect class="box" x="50" y="135" width="80" height="26" rx="6"/><text class="code" x="68" y="153">main</text>
+  <rect class="ask" x="320" y="135" width="104" height="26" rx="6"/><text class="code" x="328" y="153">add-docking</text>
+  <path class="line" d="M140 148 C 200 185, 300 185, 360 165" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text class="label" x="450" y="95">git merge add-docking</text>
+  <text class="label" x="450" y="115">moves the main label to C.</text>
+  <text class="label" x="450" y="135">No new commit.</text>
+  <text class="strong" x="30" y="225">Merge commit: both branches have new commits</text>
+  <circle class="commit" cx="90" cy="300" r="18"/><text class="code" x="85" y="305">A</text>
+  <circle class="commit" cx="230" cy="260" r="18"/><text class="code" x="225" y="265">C</text>
+  <circle class="commit" cx="230" cy="340" r="18"/><text class="code" x="225" y="345">D</text>
+  <circle class="commit" cx="380" cy="300" r="20" style="fill:#e3f5e8;stroke:#2f855a;stroke-width:2"/><text class="code" x="374" y="305">M</text>
+  <path class="line" d="M212 266 L108 294" marker-end="url(#arrow)"/>
+  <path class="line" d="M212 334 L108 306" marker-end="url(#arrow)"/>
+  <path class="line" d="M361 292 L249 266" marker-end="url(#arrow)"/>
+  <path class="line" d="M361 308 L249 334" marker-end="url(#arrow)"/>
+  <rect class="ok" x="420" y="287" width="80" height="26" rx="6"/><text class="code" x="438" y="305">main</text>
+  <rect class="ask" x="260" y="365" width="96" height="26" rx="6"/><text class="code" x="270" y="383">add-power</text>
+  <text class="label" x="530" y="290">git merge add-power</text>
+  <text class="label" x="530" y="310">makes commit M with</text>
+  <text class="label" x="530" y="330">two parents, C and D.</text>
+</svg>

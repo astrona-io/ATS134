@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Stash, switch, fix, switch back, pop</title>
+  <desc id="desc">Five steps from left to right. 1: on branch add-radar with unfinished changes. 2: git stash push moves the changes to the stash list as stash@{0} and leaves a clean working tree. 3: git switch main, commit the urgent fix and tag it. 4: git switch add-radar. 5: git stash pop puts the changes back in the working tree and removes stash@{0}.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .commit { fill: #ffffff; stroke: #1f2933; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="ask" x="20" y="60" width="130" height="90" rx="8"/>
+  <text class="strong" x="32" y="84">1. add-radar</text>
+  <text x="32" y="106">unfinished</text>
+  <text x="32" y="126">changes</text>
+  <rect class="box" x="170" y="60" width="130" height="90" rx="8"/>
+  <text class="strong" x="182" y="84">2. stash</text>
+  <text class="code" x="182" y="106">git stash push</text>
+  <text x="182" y="126">clean tree</text>
+  <rect class="ok" x="320" y="60" width="130" height="90" rx="8"/>
+  <text class="strong" x="332" y="84">3. main</text>
+  <text x="332" y="106">commit the fix,</text>
+  <text x="332" y="126">tag the release</text>
+  <rect class="box" x="470" y="60" width="130" height="90" rx="8"/>
+  <text class="strong" x="482" y="84">4. switch back</text>
+  <text class="code" x="482" y="106">git switch</text>
+  <text class="code" x="482" y="126">add-radar</text>
+  <rect class="ask" x="620" y="60" width="130" height="90" rx="8"/>
+  <text class="strong" x="632" y="84">5. pop</text>
+  <text class="code" x="632" y="106">git stash pop</text>
+  <text x="632" y="126">changes back</text>
+  <path class="line" d="M150 105 L168 105" marker-end="url(#arrow)"/>
+  <path class="line" d="M300 105 L318 105" marker-end="url(#arrow)"/>
+  <path class="line" d="M450 105 L468 105" marker-end="url(#arrow)"/>
+  <path class="line" d="M600 105 L618 105" marker-end="url(#arrow)"/>
+  <rect class="box" x="170" y="200" width="580" height="44" rx="8"/>
+  <text class="code" x="190" y="227">stash@{0}: On add-radar: radar work in progress</text>
+  <path class="line" d="M235 150 L235 198" marker-end="url(#arrow)"/>
+  <path class="line" d="M680 198 L680 152" marker-end="url(#arrow)"/>
+  <text class="label" x="20" y="280">The stash list holds the changes while you work on another branch.</text>
+</svg>

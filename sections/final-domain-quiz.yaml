@@ -1,0 +1,465 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats134-final
+course_id: ATS134
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats134-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a branch is.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-branch-is.md
+  prompt: Why does `git branch add-thrusters` finish at once, even in a large project?
+  options:
+  - id: a
+    text: Git makes the copy of the files in the background.
+    explanation: Git copies no files at all.
+  - id: b
+    text: A branch is only a name that points to one commit, so Git writes just that name.
+    explanation: Correct. No files are copied and no commit is made.
+  - id: c
+    text: Git postpones the branch until the next commit.
+    explanation: The branch exists at once and points to the current commit.
+  - id: d
+    text: Git copies only the files that changed recently.
+    explanation: Git copies nothing for a branch.
+  correct_option: b
+  explanation: A branch is a name for one commit. Making one is cheap, so making many is fine.
+- id: ats134-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what HEAD is.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-branch-is.md
+  prompt: '`cat .git/HEAD` prints `ref: refs/heads/fix-crew`. What does it tell you?'
+  options:
+  - id: a
+    text: The newest commit of the project is called `fix-crew`.
+    explanation: '`HEAD` names a branch here, not a commit message.'
+  - id: b
+    text: '`fix-crew` was deleted.'
+    explanation: A deleted branch cannot be the current one.
+  - id: c
+    text: The repository has only one branch.
+    explanation: '`HEAD` names only the current branch.'
+  - id: d
+    text: You are on the branch `fix-crew`, and your next commit moves it forward.
+    explanation: Correct. `HEAD` points to the current branch.
+  correct_option: d
+  explanation: '`HEAD` points to the branch you are on. A commit moves that branch; the others stay.'
+- id: ats134-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create a branch without switching.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-branch-is.md
+  prompt: You run `git branch add-cameras` on `main` and then `git commit`. Which branch gets the commit?
+  options:
+  - id: a
+    text: '`main`, because `git branch` does not switch.'
+    explanation: Correct. Use `git switch` or `git switch -c` to move onto the new branch.
+  - id: b
+    text: '`add-cameras`, because it is the newest branch.'
+    explanation: The newest branch is not the current one.
+  - id: c
+    text: Both branches.
+    explanation: A commit moves only the current branch.
+  - id: d
+    text: Neither; Git refuses to commit after making a branch.
+    explanation: Committing works as usual.
+  correct_option: a
+  explanation: '`git branch <name>` only makes the branch. You stay where you are until you switch.'
+- id: ats134-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Switch between branches.
+  source_readings:
+  - sections/section-010/module-10/course-020-switch-between-branches.md
+  prompt: Which command goes back to the branch you were on before?
+  options:
+  - id: a
+    text: '`git switch HEAD`'
+    explanation: '`HEAD` is where you are now.'
+  - id: b
+    text: '`git branch -`'
+    explanation: '`git branch` has no such form.'
+  - id: c
+    text: '`git switch -`'
+    explanation: Correct. Run it twice to jump back and forth.
+  - id: d
+    text: '`git switch -c -`'
+    explanation: '`-c` creates a branch.'
+  correct_option: c
+  explanation: '`git switch -` returns to the previous branch.'
+- id: ats134-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain uncommitted changes on a switch.
+  source_readings:
+  - sections/section-010/module-10/course-020-switch-between-branches.md
+  prompt: You changed `crew.md` without committing, and the file is the same on both branches. You run
+    `git switch main`. What happens?
+  options:
+  - id: a
+    text: Git refuses, because there are uncommitted changes.
+    explanation: Git refuses only when the switch would overwrite them.
+  - id: b
+    text: Git commits the change on the old branch first.
+    explanation: Git never commits for you.
+  - id: c
+    text: Git throws the change away.
+    explanation: Git keeps uncommitted work.
+  - id: d
+    text: The switch works and the change comes along; Git prints `M crew.md`.
+    explanation: Correct. Uncommitted changes belong to no branch.
+  correct_option: d
+  explanation: Uncommitted changes stay in the working tree during a switch, unless the switch would overwrite
+    them.
+- id: ats134-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise the older checkout command.
+  source_readings:
+  - sections/section-010/module-10/course-020-switch-between-branches.md
+  prompt: An older guide says `git checkout -b fix-crew`. Which command does the same in this course?
+  options:
+  - id: a
+    text: '`git branch -d fix-crew`'
+    explanation: This deletes a branch.
+  - id: b
+    text: '`git switch -c fix-crew`'
+    explanation: Correct. Both create the branch and switch to it.
+  - id: c
+    text: '`git switch fix-crew`'
+    explanation: This needs an existing branch.
+  - id: d
+    text: '`git restore fix-crew`'
+    explanation: This restores files.
+  correct_option: b
+  explanation: '`git checkout` and `git checkout -b` are the older forms of `git switch` and `git switch
+    -c`.'
+- id: ats134-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Delete branches safely.
+  source_readings:
+  - sections/section-010/module-10/course-030-delete-a-branch.md
+  prompt: Which branches can `git branch -d` delete without an error?
+  options:
+  - id: a
+    text: Any branch, including the current one.
+    explanation: Git cannot delete the branch you are on.
+  - id: b
+    text: Only branches with no commits at all.
+    explanation: A branch with commits that are merged can be deleted.
+  - id: c
+    text: Branches whose commits are all part of the current branch, other than the current branch itself.
+    explanation: Correct. `git branch --merged` lists them.
+  - id: d
+    text: Only branches created in the last day.
+    explanation: Age plays no part.
+  correct_option: c
+  explanation: '`-d` refuses unmerged work and the current branch. `-D` forces the delete of unmerged
+    work.'
+- id: ats134-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Merge into the right branch.
+  source_readings:
+  - sections/section-010/module-20/course-010-fast-forward-merges.md
+  prompt: You are on `add-power` and run `git merge main`. Which branch changes?
+  options:
+  - id: a
+    text: '`main`'
+    explanation: The branch you name is only read.
+  - id: b
+    text: '`add-power`'
+    explanation: Correct. `git merge` changes the branch you are on.
+  - id: c
+    text: Both branches.
+    explanation: Only the current branch moves.
+  - id: d
+    text: Neither, Git asks which one to change.
+    explanation: Git does not ask; it uses the current branch.
+  correct_option: b
+  explanation: Switch to the branch that should receive the work, then merge the other one into it.
+- id: ats134-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain a fast-forward.
+  source_readings:
+  - sections/section-010/module-20/course-010-fast-forward-merges.md
+  prompt: Why does a fast-forward merge leave no merge commit?
+  options:
+  - id: a
+    text: Git deletes the merge commit after the merge.
+    explanation: No merge commit is ever made.
+  - id: b
+    text: Git turns off merge commits by default.
+    explanation: Git makes them when the lines went apart.
+  - id: c
+    text: The merged branch had no commits.
+    explanation: Then there would be nothing to merge.
+  - id: d
+    text: The current branch had nothing new, so moving its name to the other branch's commit is enough.
+    explanation: Correct.
+  correct_option: d
+  explanation: A fast-forward moves the branch name forward along the line of history.
+- id: ats134-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain a merge commit.
+  source_readings:
+  - sections/section-010/module-20/course-020-merge-commits.md
+  prompt: How does Git build a merge commit when both branches have new commits?
+  options:
+  - id: a
+    text: It copies the files of the merged branch over the current ones.
+    explanation: That would throw away the changes of the current branch.
+  - id: b
+    text: It compares each branch with the commit both started from and combines both sets of changes.
+    explanation: Correct. The result is a commit with two parents.
+  - id: c
+    text: It keeps the newer version of each file by date.
+    explanation: Git does not choose by date.
+  - id: d
+    text: It asks you to resolve every file by hand.
+    explanation: Only conflicting lines need you.
+  correct_option: b
+  explanation: Git uses the common starting commit to combine the changes of both sides.
+- id: ats134-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the first parent line.
+  source_readings:
+  - sections/section-010/module-20/course-020-merge-commits.md
+  prompt: What does `git log --oneline --first-parent` show on `main`?
+  options:
+  - id: a
+    text: Only the first commit of the repository.
+    explanation: It shows a whole line of history.
+  - id: b
+    text: Only merge commits.
+    explanation: It shows ordinary commits too.
+  - id: c
+    text: The commits of the merged branches only.
+    explanation: Those come in through the second parent and are left out.
+  - id: d
+    text: The main line, following only the first parent of each merge commit.
+    explanation: Correct. Commits that came in through merges are hidden.
+  correct_option: d
+  explanation: The first parent of a merge commit is the branch you were on, so following it shows the
+    main line.
+- id: ats134-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose fast-forward options.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-and-undo-a-merge.md
+  prompt: '`git merge --ff-only add-power` prints `fatal: Not possible to fast-forward, aborting.` What
+    changed?'
+  options:
+  - id: a
+    text: Nothing; the branches have diverged, and `--ff-only` refuses to make a merge commit.
+    explanation: Correct.
+  - id: b
+    text: Git made a merge commit instead.
+    explanation: '`--ff-only` never makes one.'
+  - id: c
+    text: '`add-power` was deleted.'
+    explanation: Merges do not delete branches.
+  - id: d
+    text: A conflict is waiting in the working tree.
+    explanation: Git stopped before it merged anything.
+  correct_option: a
+  explanation: '`--ff-only` merges only when a fast-forward is possible. `--no-ff` always makes a merge
+    commit.'
+- id: ats134-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Undo a merge.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-and-undo-a-merge.md
+  prompt: What does `ORIG_HEAD` hold right after a merge?
+  options:
+  - id: a
+    text: The tip of the merged branch.
+    explanation: That is the second parent.
+  - id: b
+    text: The commit both branches started from.
+    explanation: That is not stored in `ORIG_HEAD`.
+  - id: c
+    text: The commit the current branch pointed to before the merge.
+    explanation: Correct. `git reset --hard ORIG_HEAD` goes back there.
+  - id: d
+    text: The message of the merge commit.
+    explanation: '`ORIG_HEAD` names a commit.'
+  correct_option: c
+  explanation: Git writes the old position to `ORIG_HEAD` before it moves the branch.
+- id: ats134-final-q14
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain when a merge conflicts.
+  source_readings:
+  - sections/section-010/module-30/course-010-when-a-merge-conflicts.md
+  prompt: Since their common commit, `main` changed line 3 of `settings.md`, and `night-mode` changed
+    line 10. What happens on a merge?
+  options:
+  - id: a
+    text: A conflict, because both changed the same file.
+    explanation: Changes far apart in one file merge cleanly.
+  - id: b
+    text: Git takes both changes without a conflict.
+    explanation: Correct. Each line changed on one side only.
+  - id: c
+    text: Git keeps only the change from `main`.
+    explanation: Git takes changes from both sides.
+  - id: d
+    text: Git refuses to merge files changed on both branches.
+    explanation: Git merges them line by line.
+  correct_option: b
+  explanation: A conflict needs both sides to change the same or neighbouring lines.
+- id: ats134-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read conflict markers.
+  source_readings:
+  - sections/section-010/module-30/course-010-when-a-merge-conflicts.md
+  prompt: In a conflicted file, what follows `=======` up to `>>>>>>> night-mode`?
+  options:
+  - id: a
+    text: Your side, from the branch you are on.
+    explanation: Your side comes after `<<<<<<< HEAD`.
+  - id: b
+    text: The version from the common starting commit.
+    explanation: The default markers do not show it.
+  - id: c
+    text: The side of `night-mode`, the branch you are merging.
+    explanation: Correct.
+  - id: d
+    text: The resolved result.
+    explanation: You write the result yourself.
+  correct_option: c
+  explanation: '`<<<<<<< HEAD` starts your side, `=======` separates, and `>>>>>>> <branch>` ends the
+    other side.'
+- id: ats134-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Resolve or abort a conflict.
+  source_readings:
+  - sections/section-010/module-30/course-020-resolve-or-abort.md
+  prompt: A merge stopped with a conflict in one file. You fixed the file and removed the markers. Which
+    steps remain?
+  options:
+  - id: a
+    text: '`git merge --abort`, then `git commit`.'
+    explanation: '`--abort` throws the merge away.'
+  - id: b
+    text: '`git commit` only.'
+    explanation: Git refuses while the file is still unmerged.
+  - id: c
+    text: '`git stash push`, then `git stash pop`.'
+    explanation: The stash does not finish a merge.
+  - id: d
+    text: '`git add` the file, then `git commit`.'
+    explanation: Correct. The commit becomes the merge commit.
+  correct_option: d
+  explanation: '`git add` marks each resolved file; `git commit` makes the merge commit.'
+- id: ats134-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use git mergetool.
+  source_readings:
+  - sections/section-010/module-30/course-030-use-a-merge-tool.md
+  prompt: In `git mergetool` output, what is `{remote}`?
+  options:
+  - id: a
+    text: The copy of the repository on a server.
+    explanation: Here it has nothing to do with a remote repository.
+  - id: b
+    text: The side of the branch you are merging.
+    explanation: Correct. `{local}` is the branch you are on.
+  - id: c
+    text: The resolved result.
+    explanation: That is the `MERGED` pane.
+  - id: d
+    text: The commit both branches started from.
+    explanation: That is `BASE`.
+  correct_option: b
+  explanation: '`LOCAL` is your side, `REMOTE` the branch you merge, `BASE` the common commit and `MERGED`
+    the file you edit.'
+- id: ats134-final-q18
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Stash and restore work.
+  source_readings:
+  - sections/section-010/module-40/course-010-stash-unfinished-work.md
+  prompt: In what order do you handle an urgent fix while you have unfinished changes on `add-radar`?
+  options:
+  - id: a
+    text: '`git stash pop`, switch to `main`, commit the fix, `git stash push`.'
+    explanation: Pop restores; you need to push first.
+  - id: b
+    text: '`git stash push`, switch to `main`, commit the fix, switch back, `git stash pop`.'
+    explanation: Correct.
+  - id: c
+    text: Switch to `main`, `git stash push`, commit the fix, `git stash pop`.
+    explanation: The switch may fail first, and the pop would land on `main`.
+  - id: d
+    text: Commit the unfinished work on `main`, then fix.
+    explanation: That mixes half-done work into `main`.
+  correct_option: b
+  explanation: Stash, switch, fix, switch back, pop. The stash applies to whichever branch you are on.
+- id: ats134-final-q19
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare stash apply and pop.
+  source_readings:
+  - sections/section-010/module-40/course-020-stash-details.md
+  prompt: After `git stash apply`, `git stash list` still shows the stash. Why?
+  options:
+  - id: a
+    text: The apply failed.
+    explanation: The changes were applied.
+  - id: b
+    text: The stash list is updated only after a commit.
+    explanation: The list updates at once.
+  - id: c
+    text: '`apply` keeps the stash; only `pop` drops it after applying.'
+    explanation: Correct. Drop it with `git stash drop` when done.
+  - id: d
+    text: Git always keeps one stash.
+    explanation: Pop or drop empties the list.
+  correct_option: c
+  explanation: '`pop` is `apply` plus `drop`.'
+- id: ats134-final-q20
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose a tag type for a release.
+  source_readings:
+  - sections/section-010/module-40/course-030-tag-a-release.md
+  prompt: Why use an annotated tag rather than a lightweight one for a release?
+  options:
+  - id: a
+    text: Annotated tags move with new commits.
+    explanation: No tag moves.
+  - id: b
+    text: Lightweight tags disappear after a while.
+    explanation: Lightweight tags stay until you delete them.
+  - id: c
+    text: Only annotated tags can point to old commits.
+    explanation: Both kinds can.
+  - id: d
+    text: An annotated tag records who tagged it, when, and a message.
+    explanation: Correct. Tools such as `git describe` also use annotated tags by default.
+  correct_option: d
+  explanation: Annotated tags store tagger, date and message. Lightweight tags are bare names for private
+    bookmarks.
